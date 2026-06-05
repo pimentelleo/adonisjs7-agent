@@ -81,11 +81,13 @@ Follow these rules when writing HTML, CSS, and frontend code in Edge templates. 
 - Interactive elements must be keyboard-accessible (Tab, Enter, Escape).
 - Use appropriate HTML type attributes: email, tel, url, search.
 
-## Responsive Design
+## Layout & Alignment (Preventing Broken UIs)
 
-- Build layouts mobile-first. Ensure the interface works well on small screens before scaling up.
-- Avoid horizontal scrolling at any viewport width.
-- Ensure text and buttons remain readable and usable on all devices.
+- **Never use floats or absolute positioning** for standard page layouts. This is the #1 cause of broken AI-generated UIs.
+- **Always use Flexbox or CSS Grid** for aligning items. Use display: flex; align-items: center; gap: 16px; to perfectly align icons, text, and buttons.
+- **Use the Material 8dp Grid System:** All margins, paddings, and gaps should be multiples of 8 (e.g., 8px, 16px, 24px, 32px) to ensure perfect mathematical alignment.
+- **Containment:** Use wrapper <div>s with max-width and margin: 0 auto; to prevent UI elements from stretching endlessly on ultra-wide screens.
+- **Responsive:** Build layouts mobile-first. Ensure the interface works well on small screens before scaling up. Avoid horizontal scrolling at any viewport width.
 
 ## Component States
 
@@ -172,6 +174,7 @@ The [adonis-docs-mcp](https://github.com/pimentelleo/adonis-docs-mcp) server is 
 - **Edge.js templates:** edge_search_docs(query='...') or edge_get_doc(permalink='...').
 - **Lucid ORM:** lucid_search_docs(query='...') or lucid_get_doc(permalink='...').
 - **Community packages:** packages_search(query='...') to find packages, packages_get(name='...') to read full README.
+
 
 
 
