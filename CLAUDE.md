@@ -60,14 +60,23 @@ Follow these rules when writing HTML, CSS, and frontend code in Edge templates. 
 - Only use <div> and <span> when no semantic element fits.
 - Use <button> for actions and <a> for navigation. Never use div onclick or span class=link.
 
-## Material Design 3 UI (Using @material/web)
+## Material Design 3 UI
 
-- Use **Google Material Design 3** Web Components for the UI layer (@material/web package).
-- Because AdonisJS is SSR, you will use these components directly inside Edge.js templates (e.g., <md-outlined-button>, <md-outlined-text-field>, <md-checkbox>).
-- These are native Web Components, so they work perfectly inside Edge templates without needing React or Vue.
-- **Do not use standard HTML forms** if a Material Web Component equivalent exists.
-- **Glassmorphism Integration:** Extend the Material 3 components with modern glassmorphism (frosted glass) effects. Use CSS backdrops (ackdrop-filter: blur(10px)) and semi-transparent backgrounds (gba(255, 255, 255, 0.1)) on surfaces, navigation bars, and dialogs.
-- The package is in maintenance mode, so do not expect Expressive layouts or new M3 features. Use the standard components provided, but overlay your glassmorphism styles using the MD3 CSS custom properties (--md-sys-color-surface, etc).
+We use **Tailwind CSS** mapped to Material Design 3 principles. Do **NOT** use @material/web (it is in maintenance mode and lacks SSR compatibility).
+
+Instead, you must build components using standard HTML and Tailwind CSS classes that strictly replicate Material Design 3:
+
+- **Buttons:** Fully rounded corners (ounded-full), proper padding (px-6 py-2), font medium (ont-medium).
+  - Filled: g-primary-600 text-white hover:bg-primary-700 shadow-md
+  - Outlined: order border-outline text-primary-600 hover:bg-primary-50
+- **Text Fields:** Use Tailwind Forms plugin styles.
+  - Outlined style: ounded-md border-outline bg-surface focus:border-primary focus:ring-1 focus:ring-primary
+  - Always include a floating label or clear <label> above the input.
+- **Cards/Surfaces:** ounded-xl bg-surface-container shadow-sm border border-outline-variant p-4.
+- **Colors:** Assume the project uses an extended Tailwind config with MD3 roles (g-primary, g-surface, 	ext-on-surface, order-outline). Do not hardcode hex values.
+- **Glassmorphism:** Apply frosted glass to navigation bars and dialogs: g-surface/70 backdrop-blur-md border border-white/20.
+
+You must style **every single input, button, and container** with these Tailwind classes. Do not leave bare HTML <input> or <button> tags without styling.
 
 ## Accessibility (A11y)
 
@@ -170,6 +179,7 @@ The [adonis-docs-mcp](https://github.com/pimentelleo/adonis-docs-mcp) server is 
 - **Edge.js templates:** edge_search_docs(query='...') or edge_get_doc(permalink='...').
 - **Lucid ORM:** lucid_search_docs(query='...') or lucid_get_doc(permalink='...').
 - **Community packages:** packages_search(query='...') to find packages, packages_get(name='...') to read full README.
+
 
 
 
