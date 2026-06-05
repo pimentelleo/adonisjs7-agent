@@ -2,7 +2,6 @@
 description: AdonisJS 7 + Edge Template Guidelines
 globs: *
 ---
-
 # AdonisJS v7 Backend Guidelines
 
 Follow these rules when writing backend code in an AdonisJS v7 project.
@@ -65,12 +64,14 @@ Follow these rules when writing HTML, CSS, and frontend code in Edge templates. 
 - Only use <div> and <span> when no semantic element fits.
 - Use <button> for actions and <a> for navigation. Never use div onclick or span class=link.
 
-## Clean and Standard UI
+## Material Design 3 UI (Using @material/web)
 
-- Create clean, predictable, and functional user interfaces.
-- Rely on the CSS framework already installed in the project (e.g., Tailwind CSS, Bootstrap). If writing custom CSS, keep it simple and maintainable.
-- Maintain a consistent rhythm for spacing (margin, padding, gap).
-- Use clear typographic hierarchy for headings and body text.
+- Use **Google Material Design 3** Web Components for the UI layer (@material/web package).
+- Because AdonisJS is SSR, you will use these components directly inside Edge.js templates (e.g., <md-outlined-button>, <md-outlined-text-field>, <md-checkbox>).
+- These are native Web Components, so they work perfectly inside Edge templates without needing React or Vue.
+- **Do not use Tailwind or standard HTML forms** if a Material Web Component equivalent exists.
+- The package is in maintenance mode, so do not expect Expressive layouts or new M3 features. Use the standard components provided.
+- Style overrides should use the provided CSS custom properties (--md-sys-color-primary, etc).
 
 ## Accessibility (A11y)
 
@@ -171,4 +172,5 @@ The [adonis-docs-mcp](https://github.com/pimentelleo/adonis-docs-mcp) server is 
 - **Edge.js templates:** edge_search_docs(query='...') or edge_get_doc(permalink='...').
 - **Lucid ORM:** lucid_search_docs(query='...') or lucid_get_doc(permalink='...').
 - **Community packages:** packages_search(query='...') to find packages, packages_get(name='...') to read full README.
+
 
